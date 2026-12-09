@@ -58,7 +58,7 @@ module YamlCspConfig
 
     def configure
       configure_with_overrides.each do |rule, values|
-        unless policy.respond_to?(rule.to_sym)
+        unless DIRECTIVES.include?(rule.to_sym)
           raise StandardError, "A CSP configuration was defined for an unsupported directive/setting: #{rule}"
         end
 
@@ -79,7 +79,11 @@ module YamlCspConfig
 
     def configure_with_overrides
       config = raw_configuration
-      policies = config[config_key_base].transform_values { |v| parse_policies_config(v) }
+      base = config.is_a?(Hash) ? config[config_key_base] : nil
+      unless base.is_a?(Hash)
+        raise StandardError, "No '#{config_key_base}' configuration found in #{config_file_path}"
+      end
+      policies = base.transform_values { |v| parse_policies_config(v) }
       env_var_direct_override(
         env_var_group_override(
           config,
@@ -102,6 +106,7 @@ module YamlCspConfig
       group_name = ENV[env_var_group_key]
       return policies if group_name.nil? || group_name.empty? || group_name == Rails.env
       d = config[group_name]
+      raise(StandardError, "The config group #{group_name} was not found in #{config_file_path}") if d.nil?
       raise(StandardError, "The config is invalid for #{group_name}") unless d.is_a?(Hash)
       d.each { |k, v| add_to_csp(policies, k, v) }
       policies

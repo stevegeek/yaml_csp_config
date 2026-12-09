@@ -5,7 +5,8 @@ YamlCspConfig.configure do |config|
   # config.configuration_file_path = Rails.root.join("config", "content_security_policy.yml")
 
   # The prefix to the environment variables that can be used to add to specific directives, for example
-  # `CSP_CONFIGURATION_ADDITIONS_SCRIPT_SRC = 'self https://host'`
+  # `CSP_CONFIGURATION_ADDITIONS_SCRIPT_SRC = "'self' https://host"`
+  # Values are split on spaces and used literally, so quote keywords such as 'self' yourself.
   # config.default_env_var_additions_key_prefix = "CSP_CONFIGURATION_ADDITIONS_"
 
   # The environment variable that contains the name of the YAML k/v group to add to the base rules.

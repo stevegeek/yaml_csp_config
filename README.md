@@ -245,6 +245,10 @@ For example:
 
 will add `host.cdn` to the `script_src`  directive.
 
+The value is split on spaces and each part is used literally, so CSP keywords must include their own quotes:
+
+    CSP_CONFIGURATION_ADDITIONS_SCRIPT_SRC="'self' https://host"
+
 ### Note this extends `ActionDispatch::ContentSecurityPolicy.load_from_file`
 
 `YamlCspConfig` extends `ActionDispatch::ContentSecurityPolicy` with a method to
