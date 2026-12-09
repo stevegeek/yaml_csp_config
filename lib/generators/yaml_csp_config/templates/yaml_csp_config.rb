@@ -6,7 +6,7 @@ YamlCspConfig.configure do |config|
 
   # The prefix to the environment variables that can be used to add to specific directives, for example
   # `CSP_CONFIGURATION_ADDITIONS_SCRIPT_SRC = "'self' https://host"`
-  # Values are split on spaces and used literally, so quote keywords such as 'self' yourself.
+  # Values are split on spaces and used literally, so keywords such as 'self' need their own quotes.
   # config.default_env_var_additions_key_prefix = "CSP_CONFIGURATION_ADDITIONS_"
 
   # The environment variable that contains the name of the YAML k/v group to add to the base rules.

@@ -77,7 +77,7 @@ module YamlCspConfig
     test "raises when the environment specified group is not a hash" do
       ENV["CSP_CONFIGURATION_GROUP_KEY"] = "bad_group"
       error = assert_raises(StandardError) do
-        load_yaml("content_security_policy:\n  script_src: :self\nbad_group: nope\n")
+        load_yaml("content_security_policy:\n  script_src: :self\nbad_group: invalid\n")
       end
       assert_equal "The config is invalid for bad_group", error.message
     end
