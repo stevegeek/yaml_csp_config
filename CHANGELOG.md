@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Raise a clear error when the configuration file is empty or lacks the base key
+- Report a missing group named by `CSP_CONFIGURATION_GROUP_KEY` as not found
+- Only directives listed in `YamlLoader::DIRECTIVES` are accepted; any other name raises the unsupported
+  directive error, including public methods of the policy such as `build`
+- `rake yaml_csp_config:view` no longer fails on boolean directives such as `upgrade_insecure_requests`
+- Document that environment variable additions are used literally (quote keywords such as `'self'`)
 - Drop support for Ruby 3.2 (minimum is now Ruby 3.3)
 
 ## 1.3.0
